@@ -35,13 +35,32 @@ export type SiteData = {
     image: string;
     href?: string;
   }[];
+  popup: {
+    enabled: boolean;
+    image: string;
+    title: string;
+    text: string;
+    ctaText: string;
+    ctaHref: string;
+  };
 };
 
 export function getContent(): SiteData {
   try {
     if (fs.existsSync(CONTENT_FILE)) {
       const data = fs.readFileSync(CONTENT_FILE, "utf-8");
-      return JSON.parse(data);
+      const parsed = JSON.parse(data);
+      if (!parsed.popup) {
+        parsed.popup = {
+          enabled: true,
+          image: "https://inging.s3-ap-southeast-1.amazonaws.com/website/vehicles/img_1_wrx.png",
+          title: "Selamat datang di Info Subaru Jakarta",
+          text: "Tanya harga, promo, dan jadwal test drive langsung ke Mas Erik di Plaza Subaru Kebon Jeruk.",
+          ctaText: "Chat WhatsApp",
+          ctaHref: "https://wa.me/62895420110010?text=Halo%20Mas%20Erik%2C%20saya%20ingin%20info%20Subaru.",
+        };
+      }
+      return parsed;
     }
   } catch (err) {
     console.error("Error reading site-content.json:", err);
@@ -61,6 +80,14 @@ export function getContent(): SiteData {
     },
     slides: [],
     articles: [],
+    popup: {
+      enabled: true,
+      image: "https://inging.s3-ap-southeast-1.amazonaws.com/website/vehicles/img_1_wrx.png",
+      title: "Selamat datang di Info Subaru Jakarta",
+      text: "Tanya harga, promo, dan jadwal test drive langsung ke Mas Erik di Plaza Subaru Kebon Jeruk.",
+      ctaText: "Chat WhatsApp",
+      ctaHref: "https://wa.me/62895420110010?text=Halo%20Mas%20Erik%2C%20saya%20ingin%20info%20Subaru.",
+    },
   };
 }
 
@@ -72,6 +99,7 @@ export function saveContent(content: Partial<SiteData>): SiteData {
     site: { ...current.site, ...(content.site || {}) },
     slides: content.slides || current.slides,
     articles: content.articles || current.articles,
+    popup: { ...(current.popup || {}), ...(content.popup || {}) } as SiteData["popup"],
   };
 
   try {

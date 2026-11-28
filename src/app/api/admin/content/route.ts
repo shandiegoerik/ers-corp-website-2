@@ -7,6 +7,7 @@ export async function GET() {
     site: data.site,
     slides: data.slides,
     articles: data.articles,
+    popup: data.popup,
   });
 }
 
@@ -25,6 +26,7 @@ export async function POST(req: Request) {
       site: body.site,
       slides: body.slides,
       articles: body.articles,
+      popup: body.popup,
       adminPin: body.newPin || current.adminPin,
     });
 
@@ -34,6 +36,7 @@ export async function POST(req: Request) {
       site: updated.site,
       slides: updated.slides,
       articles: updated.articles,
+      popup: updated.popup,
     });
   } catch (error) {
     console.error("Failed to update content:", error);

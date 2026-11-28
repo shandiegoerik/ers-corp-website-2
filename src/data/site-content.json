@@ -3,7 +3,7 @@
   "articles": [
     {
       "category": "Event & Promo",
-      "date": "15 NOV 2026 \u00b7 EVENT SHOWROOM",
+      "date": "15 NOV 2026 · EVENT SHOWROOM",
       "href": "/artikel",
       "image": "https://inging.s3-ap-southeast-1.amazonaws.com/website/vehicles/img_1_wrx.png",
       "tag": "EVENT",
@@ -12,7 +12,7 @@
     },
     {
       "category": "Brosur & Flyer",
-      "date": "NOVEMBER 2026 \u00b7 BROSUR RESMI",
+      "date": "NOVEMBER 2026 · BROSUR RESMI",
       "href": "/artikel",
       "image": "https://inging.s3-ap-southeast-1.amazonaws.com/website/vehicles/img_1_the_all-new_forester.png",
       "tag": "FLYER",
@@ -21,7 +21,7 @@
     },
     {
       "category": "Info Edukasi",
-      "date": "06 NOV 2026 \u00b7 4 MIN READ",
+      "date": "06 NOV 2026 · 4 MIN READ",
       "href": "/artikel",
       "image": "https://inging.s3-ap-southeast-1.amazonaws.com/website/vehicles/img_1_crosstrek.png",
       "tag": "ARTIKEL",
@@ -87,5 +87,13 @@
       "secondaryCtaText": "Lihat Semua Promo",
       "title": "Penawaran promo terbaik <em>Plaza Subaru Kebon Jeruk.</em>"
     }
-  ]
+  ],
+  "popup": {
+    "enabled": true,
+    "image": "https://inging.s3-ap-southeast-1.amazonaws.com/website/vehicles/img_1_wrx.png",
+    "title": "Selamat datang di Info Subaru Jakarta",
+    "text": "Tanya harga, promo, dan jadwal test drive langsung ke Mas Erik di Plaza Subaru Kebon Jeruk.",
+    "ctaText": "Chat WhatsApp",
+    "ctaHref": "https://wa.me/62895420110010?text=Halo%20Mas%20Erik%2C%20saya%20ingin%20info%20Subaru."
+  }
 }

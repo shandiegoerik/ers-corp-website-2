@@ -26,6 +26,15 @@ type ArticleItem = {
   href?: string;
 };
 
+type PopupItem = {
+  enabled: boolean;
+  image: string;
+  title: string;
+  text: string;
+  ctaText: string;
+  ctaHref: string;
+};
+
 type SiteInfo = {
   name: string;
   salesName: string;
@@ -39,7 +48,7 @@ type SiteInfo = {
 export default function AdminPage() {
   const [pin, setPin] = useState("");
   const [isAuth, setIsAuth] = useState(false);
-  const [activeTab, setActiveTab] = useState<"slides" | "articles" | "contact" | "security">("slides");
+  const [activeTab, setActiveTab] = useState<"slides" | "articles" | "popup" | "contact" | "security">("slides");
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [saveMessage, setSaveMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
@@ -56,6 +65,14 @@ export default function AdminPage() {
   });
   const [slides, setSlides] = useState<SlideItem[]>([]);
   const [articles, setArticles] = useState<ArticleItem[]>([]);
+  const [popup, setPopup] = useState<PopupItem>({
+    enabled: false,
+    image: "",
+    title: "",
+    text: "",
+    ctaText: "",
+    ctaHref: "",
+  });
   const [newPin, setNewPin] = useState("");
   const [uploadingIdx, setUploadingIdx] = useState<string | null>(null);
 
@@ -71,12 +88,13 @@ export default function AdminPage() {
   const fetchContent = async (pinAttempt: string) => {
     setLoading(true);
     try {
-      const res = await fetch("/api/admin/content");
+      const res = await fetch("/subaru/api/admin/content");
       if (res.ok) {
         const data = await res.json();
         setSite(data.site || {});
         setSlides(data.slides || []);
         setArticles(data.articles || []);
+        if (data.popup) setPopup(data.popup);
         setIsAuth(true);
         sessionStorage.setItem("subaru_admin_pin", pinAttempt);
       }
@@ -107,7 +125,7 @@ export default function AdminPage() {
     setSaving(true);
     setSaveMessage(null);
     try {
-      const res = await fetch("/api/admin/content", {
+      const res = await fetch("/subaru/api/admin/content", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -115,6 +133,7 @@ export default function AdminPage() {
           site,
           slides,
           articles,
+          popup,
           newPin: newPin || undefined,
         }),
       });
@@ -138,7 +157,7 @@ export default function AdminPage() {
     }
   };
 
-  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>, target: "slide" | "article", index: number) => {
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>, target: "slide" | "article" | "popup", index: number) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
@@ -147,7 +166,7 @@ export default function AdminPage() {
     formData.append("file", file);
 
     try {
-      const res = await fetch("/api/admin/upload", {
+      const res = await fetch("/subaru/api/admin/upload", {
         method: "POST",
         body: formData,
       });
@@ -157,6 +176,8 @@ export default function AdminPage() {
           const updated = [...slides];
           updated[index].image = data.url;
           setSlides(updated);
+        } else if (target === "popup") {
+          setPopup({ ...popup, image: data.url });
         } else {
           const updated = [...articles];
           updated[index].image = data.url;
@@ -395,6 +416,21 @@ export default function AdminPage() {
             }}
           >
             📰 Flyer, Brosur &amp; Event ({articles.length})
+          </button>
+          <button
+            onClick={() => setActiveTab("popup")}
+            style={{
+              padding: "10px 18px",
+              borderRadius: "6px",
+              background: activeTab === "popup" ? "#d71920" : "#16181d",
+              color: "#fff",
+              border: "none",
+              fontSize: "13px",
+              fontWeight: "bold",
+              cursor: "pointer",
+            }}
+          >
+            📣 Popup Event
           </button>
           <button
             onClick={() => setActiveTab("contact")}
@@ -765,6 +801,48 @@ export default function AdminPage() {
         )}
 
         {/* TAB 3: CONTACT & DEALER */}
+                {activeTab === "popup" && (
+          <div style={{ background: "#16181d", border: "1px solid #282b34", borderRadius: "10px", padding: "24px" }}>
+            <h3 style={{ margin: "0 0 4px", fontSize: "18px", color: "#fff" }}>Popup Info Event</h3>
+            <p style={{ margin: "0 0 20px", fontSize: "13px", color: "#8d9198" }}>
+              Popup ini muncul saat pengunjung masuk website. Isi gambar event, judul, dan keterangan, lalu aktifkan. Pengunjung bisa menutupnya dengan tombol ×.
+            </p>
+            <label style={{ display: "flex", alignItems: "center", gap: "10px", fontSize: "13px", color: "#fff", marginBottom: "18px", cursor: "pointer" }}>
+              <input type="checkbox" checked={popup.enabled} onChange={(e) => setPopup({ ...popup, enabled: e.target.checked })} />
+              Aktifkan popup event
+            </label>
+            {popup.image && (
+              <img src={popup.image} alt="Preview popup" style={{ width: "100%", maxHeight: "260px", objectFit: "contain", background: "#0c0d10", border: "1px solid #2d3039", borderRadius: "6px", marginBottom: "16px" }} />
+            )}
+            <div style={{ marginBottom: "16px" }}>
+              <label style={{ display: "block", fontSize: "11px", color: "#8d9198", marginBottom: "6px", fontWeight: "bold" }}>GAMBAR EVENT (URL)</label>
+              <input type="text" value={popup.image} onChange={(e) => setPopup({ ...popup, image: e.target.value })} style={{ width: "100%", padding: "10px", background: "#0c0d10", border: "1px solid #2d3039", color: "#fff", borderRadius: "6px", fontSize: "13px" }} />
+              <label style={{ display: "inline-block", marginTop: "10px", padding: "8px 14px", background: "#23262d", color: "#fff", borderRadius: "6px", fontSize: "12px", cursor: "pointer" }}>
+                {uploadingIdx === "popup-0" ? "Mengunggah..." : "Upload Gambar"}
+                <input type="file" accept="image/*" style={{ display: "none" }} onChange={(e) => handleFileUpload(e, "popup", 0)} />
+              </label>
+            </div>
+            <div style={{ marginBottom: "16px" }}>
+              <label style={{ display: "block", fontSize: "11px", color: "#8d9198", marginBottom: "6px", fontWeight: "bold" }}>JUDUL POPUP</label>
+              <input type="text" value={popup.title} onChange={(e) => setPopup({ ...popup, title: e.target.value })} style={{ width: "100%", padding: "10px", background: "#0c0d10", border: "1px solid #2d3039", color: "#fff", borderRadius: "6px", fontSize: "13px" }} />
+            </div>
+            <div style={{ marginBottom: "16px" }}>
+              <label style={{ display: "block", fontSize: "11px", color: "#8d9198", marginBottom: "6px", fontWeight: "bold" }}>KETERANGAN</label>
+              <textarea rows={3} value={popup.text} onChange={(e) => setPopup({ ...popup, text: e.target.value })} style={{ width: "100%", padding: "10px", background: "#0c0d10", border: "1px solid #2d3039", color: "#fff", borderRadius: "6px", fontSize: "13px" }} />
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
+              <div>
+                <label style={{ display: "block", fontSize: "11px", color: "#8d9198", marginBottom: "6px", fontWeight: "bold" }}>TEKS TOMBOL</label>
+                <input type="text" value={popup.ctaText} onChange={(e) => setPopup({ ...popup, ctaText: e.target.value })} style={{ width: "100%", padding: "10px", background: "#0c0d10", border: "1px solid #2d3039", color: "#fff", borderRadius: "6px", fontSize: "13px" }} />
+              </div>
+              <div>
+                <label style={{ display: "block", fontSize: "11px", color: "#8d9198", marginBottom: "6px", fontWeight: "bold" }}>LINK TOMBOL</label>
+                <input type="text" value={popup.ctaHref} onChange={(e) => setPopup({ ...popup, ctaHref: e.target.value })} style={{ width: "100%", padding: "10px", background: "#0c0d10", border: "1px solid #2d3039", color: "#fff", borderRadius: "6px", fontSize: "13px" }} />
+              </div>
+            </div>
+          </div>
+        )}
+
         {activeTab === "contact" && (
           <div style={{ background: "#16181d", border: "1px solid #282b34", borderRadius: "10px", padding: "24px" }}>
             <h3 style={{ margin: "0 0 4px", fontSize: "18px", color: "#fff" }}>Informasi Kontak Sales &amp; Showroom</h3>
