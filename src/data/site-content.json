@@ -1,0 +1,91 @@
+{
+  "adminPin": "123456",
+  "articles": [
+    {
+      "category": "Event & Promo",
+      "date": "15 NOV 2026 \u00b7 EVENT SHOWROOM",
+      "href": "/artikel",
+      "image": "https://inging.s3-ap-southeast-1.amazonaws.com/website/vehicles/img_1_wrx.png",
+      "tag": "EVENT",
+      "text": "Dapatkan promo spesial akhir tahun, voucher bensin, diskon khusus trade-in, bunga 0%, dan kesempatan test drive eksklusif lini Crosstrek, Forester, hingga WRX.",
+      "title": "Subaru Weekend Gathering & Test Drive Experience di Plaza Subaru Kebon Jeruk"
+    },
+    {
+      "category": "Brosur & Flyer",
+      "date": "NOVEMBER 2026 \u00b7 BROSUR RESMI",
+      "href": "/artikel",
+      "image": "https://inging.s3-ap-southeast-1.amazonaws.com/website/vehicles/img_1_the_all-new_forester.png",
+      "tag": "FLYER",
+      "text": "Informasi lengkap simulasi kredit DP ringan, rincian garansi resmi 3 tahun / 100.000 KM, serta paket servis berkala yang berlaku bulan ini.",
+      "title": "Brosur Spesifikasi & Skema Cicilan Resmi Subaru Forester & Crosstrek 2026"
+    },
+    {
+      "category": "Info Edukasi",
+      "date": "06 NOV 2026 \u00b7 4 MIN READ",
+      "href": "/artikel",
+      "image": "https://inging.s3-ap-southeast-1.amazonaws.com/website/vehicles/img_1_crosstrek.png",
+      "tag": "ARTIKEL",
+      "text": "Mengenal konfigurasi mesin horizontal dan sistem penggerak semua roda khas Subaru yang memberikan stabilitas maksimal saat hujan dan jalan licin.",
+      "title": "Apa Itu Boxer Engine & Symmetrical AWD? Keunggulan Nyata untuk Jalanan Jakarta"
+    }
+  ],
+  "site": {
+    "address": "Jl. Panjang No.26, Kedoya Utara, Kec. Kb. Jeruk, Kota Jakarta Barat, DKI Jakarta 11520",
+    "dealer": "Plaza Subaru Kebon Jeruk",
+    "displayPhone": "0895 4201 10010",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Plaza%20Subaru%20Kebon%20Jeruk%20Jakarta",
+    "name": "Info Subaru Jakarta",
+    "salesName": "Mas Erik Subaru Jakarta",
+    "whatsapp": "62895420110010"
+  },
+  "slides": [
+    {
+      "description": "Kenali model, teknologi, dan program Subaru. Konsultasikan kebutuhan Anda langsung dengan Mas Erik di Plaza Subaru Kebon Jeruk.",
+      "eyebrow": "INFO SUBARU JAKARTA",
+      "image": "https://inging.s3-ap-southeast-1.amazonaws.com/website/vehicles/img_1_the_all-new_forester.png",
+      "isExternal": true,
+      "note": "Jakarta & Jabodetabek",
+      "primaryCtaHref": "https://wa.me/62895420110010?text=Halo%20Mas%20Erik%2C%20saya%20tertarik%20dengan%20informasi%20Subaru.",
+      "primaryCtaText": "Konsultasi via WhatsApp",
+      "secondaryCtaHref": "/model",
+      "secondaryCtaText": "Lihat Model Subaru",
+      "title": "Temukan Subaru yang tepat untuk <em>setiap perjalanan.</em>"
+    },
+    {
+      "description": "All-New Forester & Crosstrek dengan Symmetrical All-Wheel Drive dan EyeSight Driver Assist. Selalu siap untuk rutinitas harian dan ekspedisi keluarga.",
+      "eyebrow": "FAMILY & ADVENTURE SUV",
+      "image": "https://inging.s3-ap-southeast-1.amazonaws.com/website/vehicles/img_1_crosstrek.png",
+      "isExternal": false,
+      "note": "Unit Test Drive Siap Di Showroom",
+      "primaryCtaHref": "/test-drive",
+      "primaryCtaText": "Booking Test Drive SUV",
+      "secondaryCtaHref": "/model/forester",
+      "secondaryCtaText": "Eksplor Forester",
+      "title": "Kenyamanan dan ketangguhan <em>tanpa kompromi.</em>"
+    },
+    {
+      "description": "All-New WRX & BRZ memadukan Boxer Engine turbo dan distribusi bobot presisi. Membawa adrenalin sirkuit ke jalan raya dengan pengendalian maksimal.",
+      "eyebrow": "MOTORSPORT DNA",
+      "image": "https://inging.s3-ap-southeast-1.amazonaws.com/website/vehicles/img_1_wrx.png",
+      "isExternal": true,
+      "note": "Simulasi Kredit & Diskon Khusus",
+      "primaryCtaHref": "https://wa.me/62895420110010?text=Halo%20Mas%20Erik%2C%20saya%20tertarik%20dengan%20informasi%20harga%20dan%20promo%20Subaru%20WRX%20%2F%20BRZ.",
+      "primaryCtaText": "Tanya Penawaran WRX & BRZ",
+      "secondaryCtaHref": "/model/wrx",
+      "secondaryCtaText": "Detail Subaru WRX",
+      "title": "Sensasi performa murni <em>dalam setiap tarikan gas.</em>"
+    },
+    {
+      "description": "Dapatkan paket pembiayaan bunga 0%, skema DP ringan, garansi resmi 3 tahun, serta paket free service berkala selama masa promo.",
+      "eyebrow": "PROGRAM EKSKLUSIF SHOWROOM",
+      "image": "https://inging.s3-ap-southeast-1.amazonaws.com/website/vehicles/img_1_brz.png",
+      "isExternal": true,
+      "note": "Promo Berlaku Terbatas",
+      "primaryCtaHref": "https://wa.me/62895420110010?text=Halo%20Mas%20Erik%2C%20saya%20ingin%20info%20promo%20dan%20paket%20kredit%20Subaru%20bulan%20ini.",
+      "primaryCtaText": "Klaim Promo Bulan Ini",
+      "secondaryCtaHref": "/promo",
+      "secondaryCtaText": "Lihat Semua Promo",
+      "title": "Penawaran promo terbaik <em>Plaza Subaru Kebon Jeruk.</em>"
+    }
+  ]
+}
