@@ -26,7 +26,7 @@ export async function POST(req: Request) {
     const filePath = path.join(uploadDir, filename);
     fs.writeFileSync(filePath, buffer);
 
-    const publicUrl = `/uploads/${filename}`;
+    const publicUrl = `/subaru/uploads/${filename}`;
     return NextResponse.json({ success: true, url: publicUrl });
   } catch (err) {
     console.error("Upload error:", err);
